@@ -30,18 +30,8 @@ snippets = false
 insert = "bar"
 select = "underline"
 
-[editor.whitespace.render]
-space = "all"
-tab = "all"
-nbsp = "all"
-newline = "none"
-
-[editor.whitespace.characters]
-space = "·"
-nbsp = "⍽"
-tab = "→"
-newline = "⏎"
-tabpad = "·" # Tabs will look like "→···" (depending on tab width)
+[editor.whitespace]
+render = "all"
 
 [editor.indent-guides]
 render = true
@@ -50,3 +40,4 @@ skip-levels = 1
 
 [editor.soft-wrap]
 enable = true
+
