@@ -1,0 +1,8 @@
+vim
+bash
+zsh
+git
+nvim
+kak
+helix
+ghostty

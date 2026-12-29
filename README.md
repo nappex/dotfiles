@@ -36,7 +36,8 @@ brew install vim zsh bash git
 
 ### Install Script
 
-It just install dotfiles eventually packages needed for purpuse of particular dotfile (e.g. vim).
+Before installing the dotfiles, the script checks the commands listed in [packages.txt](packages.txt).
+To change which commands it checks, edit that file and put one command name per line.
 
 You can install all dotfiles by script `install.sh`.
 
