@@ -19,18 +19,20 @@ Y_or_N() {
     fi
 }
 
+SCRIPT_DIR_PATH="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 || exit; pwd -P )"
+
 # Test if all dotfiles has already installed particular program
 PACKAGES_INSTALLED=0
-set -- vim bash zsh git nvim kak helix ghostty
 
-for package in "$@"
+while IFS= read -r package || [ -n "$package" ]
 do
-    if ! $(type $package >/dev/null)
+    [ -n "$package" ] || continue
+    if ! type "$package" >/dev/null 2>&1
     then
-        echo You should install $package before continue
+        echo "You should install $package before continue"
         PACKAGES_INSTALLED=1
     fi
-done
+done < "$SCRIPT_DIR_PATH/packages.txt" || exit 1
 
 if [ $PACKAGES_INSTALLED -eq 1 ]
 then
@@ -39,7 +41,6 @@ then
 fi
 
 # CONSTANTS
-SCRIPT_DIR_PATH="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 || exit; pwd -P )"
 CONFIG_HOME=$HOME/.config
 
 # .profile
